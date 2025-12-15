@@ -26,7 +26,7 @@ export default function SearchResults({ onResults }) {
       const [_key, { search, propiedad, cuartos }] = queryKey;
       //online : https://state-proxy.onrender.com/proxy/search
       //ofline : http://localhost:3000/proxy/search
-      const url = new URL("http://localhost:3000/proxy/search");
+      const url = new URL("http://localhost:4000/search");
 
       if (search) url.searchParams.append("search", search);
       if (propiedad) url.searchParams.append("propiedad", propiedad);

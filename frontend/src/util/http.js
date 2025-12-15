@@ -5,7 +5,7 @@ export async function fetchEvents({ signal, searchTerm, max, propiedad }) {
   // Construir la URL con los parámetros de búsqueda
   // para online : let url = "https://stateback-api.onrender.com/proxy/search";
   // para offline : let url = "http:localhost:3000/proxy/search";
-  let url = "http:localhost:3000/proxy/search";
+  let url = "http:localhost:4000/search";
 
   const params = new URLSearchParams();
   if (searchTerm) {
@@ -45,7 +45,7 @@ export const fetchRecentProperties = async () => {
   // 1* inicia el fetch
   // online:  const url = "https://state-proxy.onrender.com/proxy/recent-properties";
   // offline: const url = "http://localhost:3000/proxy/recent-properties";
-  const url = "http://localhost:3000/proxy/recent-properties";
+  const url = "http://localhost:4000/recent-properties";
 
   try {
     const response = await fetch(url, {
@@ -71,7 +71,7 @@ export const fetchRecentProperties = async () => {
 export async function createNewEvent(eventData) {
   // online const url = `https://stateback-api.onrender.com/events`;
   // offline const url = `http://localhost:3000/events`;
-  const response = await fetch(`https://localhost:3000/events`, {
+  const response = await fetch(`https://localhost:4000/events`, {
     method: "POST",
     body: JSON.stringify(eventData),
     headers: {
@@ -94,7 +94,7 @@ export async function createNewEvent(eventData) {
 export async function fetchEventById(id) {
   // online const response = await fetch(`https://stateback-api.onrender.com/events/${id}`);
   // offline const url = await fetch(`http://localhost:3000/events/${id}`);
-  const response = await fetch(`https://localhost:3000/proxy/search/${id}`);
+  const response = await fetch(`https://localhost:4000/search/${id}`);
   if (!response.ok) {
     throw new Error("Failed to fetch event");
   }
@@ -102,7 +102,7 @@ export async function fetchEventById(id) {
 }
 
 export async function fetchSelectableImages({ signal }) {
-  const response = await fetch(`https://localhost:3000/events/images`, {
+  const response = await fetch(`https://localhost:4000/events/images`, {
     signal,
     headers: {
       "Content-Type": "application/json",
